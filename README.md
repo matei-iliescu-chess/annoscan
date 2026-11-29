@@ -1,2 +1,20 @@
-# annoscan
-AnnoScan is an Android app meant to transfer handwritten chess games into PGNs without the hassle of the manual move input. The app can detect moves in various different languages, as well as symbols (i.e. ?!, !!, ??) and time references. The created PGN can then be edited in case of error, and exported into a Lichess study or Chess.com Library.
+# AnnoScan
+
+**Handwritten Chess Scoresheet Digitization**
+
+AnnoScan is an experimental computer vision project designed to convert handwritten chess scoresheets into validated PGN files.
+
+## Planned Features
+
+- Scoresheet image detection and preprocessing
+- Handwritten chess notation recognition
+- Chess move validation
+- Manual correction interface
+- PGN export
+
+## Technology Stack
+
+- Python
+- OpenCV
+- OCR / Handwriting Recognition
+- python-chess
