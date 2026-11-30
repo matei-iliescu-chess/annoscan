@@ -12,7 +12,8 @@ from annoscan.image_processing import (
     convert_to_grayscale,
     binarize_image,
     save_image,
-    split_into_rows,
+    split_into_detected_rows,
+    split_row_into_entries
 )
 
 from annoscan.visualization import create_contact_sheet
@@ -63,23 +64,24 @@ def main():
         output_dir / "scoresheet_right_panel.png",
     )
 
-    # Split both panels into individual rows
+    # Define table boundaries within each panel
     panel_boundaries = {
         "left": (50, 1205),
         "right": (40, 1205),
     }
+
+    # Split both panels into individual rows and player entries
+    entries_dir = output_dir / "entries"
+    entries_dir.mkdir(parents=True, exist_ok=True)
 
     for panel_name, panel in [
         ("left", left_panel),
         ("right", right_panel),
     ]:
         y_start, y_end = panel_boundaries[panel_name]
-
-        # Remove margins outside the table
         table = panel[y_start:y_end, :]
 
-        # Divide the table into 20 rows
-        rows = split_into_rows(table, 20)
+        rows = split_into_detected_rows(table, 20)
 
         for index, row in enumerate(rows, start=1):
             save_image(
@@ -87,7 +89,24 @@ def main():
                 output_dir / "rows" / f"{panel_name}_{index:02d}.png",
             )
 
-    print("Extracted 40 individual rows.")
+            white_entry, black_entry = split_row_into_entries(
+                row,
+                panel_name,
+            )
+
+            move_number = index if panel_name == "left" else index + 20
+
+            save_image(
+                white_entry,
+                entries_dir / f"{move_number:02d}_white.png",
+            )
+
+            save_image(
+                black_entry,
+                entries_dir / f"{move_number:02d}_black.png",
+            )
+
+    print("Extracted 40 rows and 80 player entries.")
 
     save_image(
         move_table,
