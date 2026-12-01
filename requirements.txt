@@ -12,3 +12,4 @@ torch
 torchvision
 transformers<5.0.0
 Pillow
+matplotlib
