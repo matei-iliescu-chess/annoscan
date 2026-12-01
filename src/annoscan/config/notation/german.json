@@ -1,0 +1,11 @@
+{
+  "id": "german",
+  "name": "German",
+  "pieces": {
+    "king": "K",
+    "queen": "D",
+    "rook": "T",
+    "bishop": "L",
+    "knight": "S"
+  }
+}
