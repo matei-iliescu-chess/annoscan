@@ -24,8 +24,9 @@ def generate_characters(profile: dict) -> list[str]:
     for castling in profile["castling"]:
         characters.update(castling)
 
-    # Clock separator
+    # Clock separator & digits
     characters.update(profile["clock_separator"])
+    characters.update(profile["clock_times"])
 
     return sorted(characters)
 
