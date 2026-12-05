@@ -26,7 +26,7 @@ def generate_characters(profile: dict) -> list[str]:
 
     # Clock separator & digits
     characters.update(profile["clock_separator"])
-    characters.update(profile["clock_times"])
+    characters.update(profile["clock_digits"])
 
     # Whitespace
 
