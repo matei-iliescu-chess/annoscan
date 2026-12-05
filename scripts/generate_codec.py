@@ -28,6 +28,10 @@ def generate_characters(profile: dict) -> list[str]:
     characters.update(profile["clock_separator"])
     characters.update(profile["clock_times"])
 
+    # Whitespace
+
+    characters.update(profile["whitespace"])
+
     return sorted(characters)
 
 
